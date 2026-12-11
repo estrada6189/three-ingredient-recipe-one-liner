@@ -16,6 +16,8 @@ def main() -> None:
     assert "\n" not in LINE, "line must be a single line"
     # Exactly one sentence: a single trailing period, no other periods.
     assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
+    # No leading or trailing whitespace: the line is exactly what is judged.
+    assert LINE == LINE.strip(), "line must have no leading/trailing whitespace"
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE)
